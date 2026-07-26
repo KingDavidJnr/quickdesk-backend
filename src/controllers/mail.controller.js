@@ -23,7 +23,7 @@ export const sendMail = async (req, res, next) => {
     console.log(`Campaign completed: ${summary.sent} sent, ${summary.failed} failed, ${summary.skipped} skipped`);
 
     res.json({
-      success: true,
+      message: 'Campaign completed',
       summary: {
         total: summary.total,
         sent: summary.sent,

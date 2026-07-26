@@ -12,7 +12,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.get('/health', (req, res) => {
-  res.json({ status: 'ok' });
+  res.json({ message: 'ok' });
 });
 
 app.use('/api/v1/mail', mailRoutes);

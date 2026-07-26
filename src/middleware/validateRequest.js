@@ -15,7 +15,6 @@ export const validateRequest = (req, res, next) => {
 
   if (missingFields.length > 0) {
     return res.status(400).json({
-      success: false,
       message: `Missing required fields: ${missingFields.join(', ')}`,
     });
   }
