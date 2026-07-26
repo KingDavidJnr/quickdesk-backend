@@ -26,7 +26,7 @@ npm run dev
 
 ### POST /api/v1/mail/send
 
-Send an email campaign to CSV recipients.
+Start an email campaign. Returns immediately with a `campaignId` for polling.
 
 **Content-Type:** `multipart/form-data`
 
@@ -59,16 +59,47 @@ john@example.com,John
 mary@example.com,Mary
 ```
 
-**Success Response (200):**
+**Response (202):**
 
 ```json
 {
-  "success": true,
+  "message": "Campaign started",
+  "campaignId": "a1b2c3d4-...-uuid"
+}
+```
+
+### GET /api/v1/mail/:campaignId
+
+Poll for campaign progress or final result.
+
+**In Progress (200):**
+
+```json
+{
+  "message": "Campaign in progress",
+  "campaignId": "a1b2c3d4-...-uuid",
+  "status": "processing",
+  "progress": {
+    "total": 10000,
+    "processed": 1250,
+    "sent": 1240,
+    "failed": 10
+  }
+}
+```
+
+**Completed (200):**
+
+```json
+{
+  "message": "Campaign completed",
+  "campaignId": "a1b2c3d4-...-uuid",
+  "status": "completed",
   "summary": {
-    "total": 500,
-    "sent": 492,
-    "failed": 3,
-    "skipped": 5
+    "total": 10000,
+    "sent": 9850,
+    "failed": 50,
+    "skipped": 100
   },
   "failedRecipients": [
     { "email": "bad@example.com", "error": "Invalid address" }
@@ -79,11 +110,18 @@ mary@example.com,Mary
 }
 ```
 
+**Not Found (404):**
+
+```json
+{
+  "message": "Campaign not found"
+}
+```
+
 **Error Response (400):**
 
 ```json
 {
-  "success": false,
   "message": "Missing required fields: csv, subject"
 }
 ```
