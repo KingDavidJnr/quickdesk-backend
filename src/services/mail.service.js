@@ -26,7 +26,7 @@ export const sendCampaign = async (campaignId, file, { subject, html, senderName
     (processed, total, batchResults) => {
       console.log(`Campaign ${campaignId}: ${processed}/${total} processed, ${batchResults.sent} sent, ${batchResults.failed} failed`);
       updateCampaign(campaignId, {
-        progress: { total, processed, sent: deliveryResults.sent, failed: deliveryResults.failed },
+        progress: { total, processed, sent: batchResults.sent, failed: batchResults.failed },
       });
     }
   );
