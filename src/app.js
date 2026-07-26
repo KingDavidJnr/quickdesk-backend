@@ -15,6 +15,10 @@ app.get('/health', (req, res) => {
   res.json({ message: 'ok' });
 });
 
+app.get('/', (req, res) => {
+  res.json({ message: 'Welcome to QuickDesk API' });
+});
+
 app.use('/api/v1/mail', mailRoutes);
 
 app.use(errorHandler);
