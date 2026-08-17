@@ -7,7 +7,7 @@ export const createTransporter = () => {
   transporter = nodemailer.createTransport({
     host: SES_CONFIG.host,
     port: SES_CONFIG.port,
-    secure: true,
+    secure: SES_CONFIG.port === 465,
     auth: {
       user: SES_CONFIG.auth.user,
       pass: SES_CONFIG.auth.pass,
